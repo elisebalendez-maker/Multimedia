@@ -1,0 +1,511 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --cream: #F8F6EF;
+    --green: #547B61;
+    --dark-green: #294936;
+    --light-green: #E6EFE5;
+    --brown: #A47C59;
+    --white: #FFFFFF;
+    --text: #344238;
+}
+
+body {
+    background: var(--cream);
+    color: var(--text);
+}
+
+/* HEADER */
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: var(--white);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo {
+    color: var(--green);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+/* HERO */
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 90px 10%;
+    min-height: 500px;
+}
+
+.hero-content {
+    max-width: 570px;
+}
+
+.tagline {
+    color: var(--brown);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.2;
+    color: var(--dark-green);
+    margin-bottom: 20px;
+}
+
+.hero-content > p:not(.tagline) {
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.hero-image {
+    background: var(--light-green);
+    border-radius: 30px;
+    padding: 65px 45px;
+    text-align: center;
+    min-width: 300px;
+}
+
+.pet-emoji {
+    font-size: 100px;
+    margin-bottom: 20px;
+}
+
+.hero-image h3 {
+    color: var(--dark-green);
+    margin-bottom: 8px;
+}
+
+/* BUTTONS */
+
+.primary-btn,
+.secondary-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 13px 22px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+    display: inline-block;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+.primary-btn {
+    background: var(--green);
+    color: white;
+}
+
+.primary-btn:hover {
+    background: var(--dark-green);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: #E8E4DA;
+    color: var(--dark-green);
+}
+
+.secondary-btn:hover {
+    background: #D9D2C5;
+}
+
+/* GENERAL SECTIONS */
+
+.section {
+    padding: 75px 10%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    color: var(--dark-green);
+    margin-bottom: 10px;
+}
+
+/* REGISTRATION FORM */
+
+#petForm {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+    padding: 13px;
+    border: 1px solid #D8DED7;
+    border-radius: 7px;
+    outline: none;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--green);
+}
+
+.form-group small {
+    margin-top: 7px;
+    color: #777;
+}
+
+#petForm > button {
+    width: 100%;
+}
+
+/* QR RESULT */
+
+.result {
+    max-width: 500px;
+    margin: 35px auto;
+    padding: 30px;
+    text-align: center;
+    background: var(--light-green);
+    border-radius: 15px;
+}
+
+.result h3 {
+    color: var(--dark-green);
+    margin-bottom: 10px;
+}
+
+#qrcode {
+    display: flex;
+    justify-content: center;
+    margin: 25px auto;
+}
+
+#qrcode img,
+#qrcode canvas {
+    max-width: 100%;
+}
+
+/* PET CARDS */
+
+.pets-section {
+    background: #F0F1E8;
+}
+
+.pet-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.pet-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.pet-card-image {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.pet-card-details {
+    padding: 20px;
+}
+
+.pet-card-details h3 {
+    color: var(--dark-green);
+    margin-bottom: 12px;
+}
+
+.pet-card-details p {
+    font-size: 13px;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+.pet-card-details button {
+    margin-right: 5px;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 30px;
+    color: #777;
+    grid-column: 1 / -1;
+}
+
+/* QR SCANNER */
+
+.finder-section {
+    text-align: center;
+}
+
+.scanner-box {
+    max-width: 500px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+#reader {
+    width: 100%;
+    margin: 20px auto;
+}
+
+#scannerMessage {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.found-pet {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 30px;
+    background: var(--light-green);
+    border-radius: 15px;
+    text-align: left;
+}
+
+.found-pet h2,
+.found-pet h3 {
+    text-align: center;
+    color: var(--dark-green);
+    margin-bottom: 15px;
+}
+
+.found-pet-image {
+    display: block;
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+    margin: 20px auto;
+}
+
+.found-pet p {
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* HIDDEN ELEMENTS */
+
+.hidden {
+    display: none !important;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark-green);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+footer h2 {
+    margin-bottom: 10px;
+}
+
+footer p {
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 60px 7%;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .section {
+        padding: 55px 7%;
+    }
+
+    #petForm {
+        padding: 22px;
+    }
+}
+
+/* LOGIN AND SIGNUP */
+
+.auth-container {
+    max-width: 450px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.auth-container .form-group {
+    margin-bottom: 20px;
+}
+
+.auth-container input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #D8DED7;
+    border-radius: 7px;
+}
+
+.auth-container button {
+    width: 100%;
+}
+
+.auth-switch {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.auth-switch a {
+    color: var(--green);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#authMessage {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+#logoutBtn {
+    margin-top: 0;
+}
+
+@media (max-width: 768px) {
+    .auth-container {
+        padding: 22px;
+    }
+}
+
+/* PET INFORMATION PAGE */
+
+.pet-information-page {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.pet-information {
+    background: #F5F1E9;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.pet-information h1 {
+    color: #263A32;
+    margin-bottom: 25px;
+}
+
+.pet-information h2 {
+    color: #263A32;
+    margin: 20px 0;
+}
+
+.pet-information p {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid #D8D0C3;
+    color: #263A32;
+}
+
+.pet-information .found-pet-image {
+    width: 100%;
+    max-width: 300px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 12px;
+}

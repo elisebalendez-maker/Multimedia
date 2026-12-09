@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAWSOME | Pet Information</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">🐾 PAWSOME</div>
+    </header>
+
+    <main class="pet-information-page">
+
+        <section class="pet-information">
+
+            <h1>🐾 Pet Information</h1>
+
+            <div id="petDetails">
+                <p>Loading pet information...</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 PAWSOME | Pet QR Finder</p>
+    </footer>
+
+    <script>
+
+        // GET PET ID FROM THE URL
+        const parameters = new URLSearchParams(window.location.search);
+        const petID = parameters.get("id");
+
+        // GET SAVED PETS
+        const pets = JSON.parse(
+            localStorage.getItem("pawsomePets")
+        ) || [];
+
+        // FIND PET
+        const pet = pets.find(function(item) {
+            return item.id === petID;
+        });
+
+        const petDetails = document.getElementById("petDetails");
+
+        // CHECK IF PET EXISTS
+        if (!pet) {
+
+            petDetails.innerHTML = `
+                <h2>Pet Not Found</h2>
+                <p>Sorry, we couldn't find this pet's information.</p>
+            `;
+
+        } else {
+
+            // DISPLAY PET INFORMATION
+            petDetails.innerHTML = "";
+
+            const image = document.createElement("img");
+            image.src = pet.photo || "https://placehold.co/400x300?text=Pet+Photo";
+            image.alt = "Pet Photo";
+            image.className = "found-pet-image";
+
+            const name = document.createElement("h2");
+            name.textContent = pet.name;
+
+            const information = document.createElement("div");
+
+            const fields = [
+                ["Pet ID", pet.id],
+                ["Pet Type", pet.type],
+                ["Breed", pet.breed],
+                ["Color", pet.color],
+                ["Gender", pet.gender],
+                ["Date of Birth", pet.birthDate],
+                ["Owner's Name", pet.ownerName],
+                ["Owner's Contact Number", pet.ownerPhone]
+            ];
+
+            fields.forEach(function(field) {
+
+                const paragraph = document.createElement("p");
+
+                paragraph.textContent =
+                    field[0] + ": " + (field[1] || "Not specified");
+
+                information.appendChild(paragraph);
+
+            });
+
+            petDetails.appendChild(image);
+            petDetails.appendChild(name);
+            petDetails.appendChild(information);
+
+        }
+
+    </script>
+
+</body>
+</html>

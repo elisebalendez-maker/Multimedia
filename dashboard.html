@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAWSOME | Owner Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">🐾 PAWSOME</div>
+
+        <nav>
+            <a href="#home">Dashboard</a>
+            <a href="#register">Register Pet</a>
+            <a href="#pets">My Pets</a>
+            <a href="#finder">Find Pet</a>
+            <button type="button" id="logoutBtn" class="secondary-btn">
+                Logout
+            </button>
+        </nav>
+    </header>
+
+    <!-- DASHBOARD HOME -->
+    <section class="section" id="home">
+
+        <div class="section-heading">
+            <p class="tagline">OWNER DASHBOARD</p>
+            <h2>Welcome to PAWSOME!</h2>
+            <p>Manage your pets and keep their information safe.</p>
+            <h3 id="welcomeName"></h3>
+        </div>
+
+    </section>
+
+    <!-- PET REGISTRATION -->
+    <section class="section" id="register">
+
+        <div class="section-heading">
+            <p class="tagline">PET REGISTRATION</p>
+            <h2>Register Your Pet</h2>
+            <p>Complete your pet's information to generate a unique QR code.</p>
+        </div>
+
+        <form id="petForm">
+
+            <h3>Owner Information</h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="ownerName">Owner's Full Name</label>
+                    <input type="text" id="ownerName" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="ownerPhone">Contact Number</label>
+                    <input type="tel" id="ownerPhone" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="ownerEmail">Email Address</label>
+                    <input type="email" id="ownerEmail" readonly>
+                </div>
+
+            </div>
+
+            <h3>Pet Information</h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="petName">Pet's Name</label>
+                    <input type="text" id="petName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="petType">Kind of Pet</label>
+                    <select id="petType" required>
+                        <option value="">Select Pet Type</option>
+                        <option value="Dog">Dog</option>
+                        <option value="Cat">Cat</option>
+                        <option value="Bird">Bird</option>
+                        <option value="Rabbit">Rabbit</option>
+                        <option value="Hamster">Hamster</option>
+                        <option value="Fish">Fish</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="breed">Breed</label>
+                    <input type="text" id="breed">
+                </div>
+
+                <div class="form-group">
+                    <label for="petColor">Color</label>
+                    <input type="text" id="petColor">
+                </div>
+
+                <div class="form-group">
+                    <label for="petGender">Gender</label>
+                    <select id="petGender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Unknown">Unknown</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="petBirthDate">Date of Birth</label>
+                    <input type="date" id="petBirthDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="petHeight">Height (foot)</label>
+                    <input type="number" id="petHeight" min="0" step="0.1">
+                </div>
+
+                <div class="form-group">
+                    <label for="petWeight">Weight (kg)</label>
+                    <input type="number" id="petWeight" min="0" step="0.1">
+                </div>
+
+                <div class="form-group">
+                    <label for="petPhoto">Pet Photo</label>
+                    <input type="file" id="petPhoto" accept="image/*">
+                </div>
+
+            </div>
+
+            <h3>Health Information</h3>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="petMedical">Medical Conditions</label>
+                    <textarea id="petMedical" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="petAllergies">Allergies</label>
+                    <textarea id="petAllergies" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="petVaccination">Vaccination Information</label>
+                    <textarea id="petVaccination" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="petDescription">Other Information</label>
+                    <textarea id="petDescription" rows="3"></textarea>
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Register Pet & Generate QR Code
+            </button>
+
+        </form>
+
+        <!-- QR CODE RESULT -->
+        <div class="result hidden" id="registrationResult">
+
+            <h3>Pet Successfully Registered!</h3>
+
+            <p id="generatedPetId"></p>
+
+            <div id="qrcode"></div>
+
+            <button type="button" class="primary-btn" id="downloadQR">
+                Download QR Code
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- MY PETS -->
+    <section class="section pets-section" id="pets">
+
+        <div class="section-heading">
+            <p class="tagline">YOUR REGISTERED PETS</p>
+            <h2>My Pets</h2>
+            <p>View and manage all your registered pets.</p>
+        </div>
+
+        <div class="pet-grid" id="petList"></div>
+
+    </section>
+
+    <!-- FIND PET -->
+    <section class="section finder-section" id="finder">
+
+        <div class="section-heading">
+            <p class="tagline">QR CODE SCANNER</p>
+            <h2>Find a Lost Pet</h2>
+            <p>Scan a PAWSOME QR code to view pet information.</p>
+        </div>
+
+        <div class="scanner-box">
+
+            <h3>Scan Pet QR Code</h3>
+
+            <div id="reader"></div>
+
+            <button type="button" class="primary-btn" id="startScanner">
+                Start Scanner
+            </button>
+
+            <button type="button" class="secondary-btn" id="stopScanner">
+                Stop Scanner
+            </button>
+
+            <p id="scannerMessage">
+                Scanner is currently inactive.
+            </p>
+
+        </div>
+
+        <div class="found-pet hidden" id="foundPet"></div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>🐾 PAWSOME</h2>
+        <p>Helping lost pets find their way home.</p>
+        <p>© 2026 PAWSOME. All Rights Reserved.</p>
+    </footer>
+
+    <!-- LIBRARIES -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
+    <!-- DASHBOARD JAVASCRIPT -->
+    <script src="dashboard.js"></script>
+
+</body>
+</html>
